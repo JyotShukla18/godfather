@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Good Morning Sunshine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #FFD89B 0%, #FFB347 20%, #4A90E2 100%);
+            color: #5a3d5c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Sunny background elements */
+        .sun {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #FFD700, 0 0 100px rgba(255, 215, 0, 0.5);
+            z-index: 0;
+            animation: sunGlow 4s infinite alternate;
+        }
+        
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            z-index: 0;
+        }
+        
+        .cloud-1 {
+            width: 150px;
+            height: 60px;
+            top: 80px;
+            left: 20px;
+            animation: cloudFloat 25s infinite linear;
+        }
+        
+        .cloud-2 {
+            width: 200px;
+            height: 70px;
+            top: 150px;
+            right: 50px;
+            animation: cloudFloat 30s infinite linear reverse;
+        }
+        
+        .cloud-3 {
+            width: 120px;
+            height: 50px;
+            top: 220px;
+            left: 100px;
+            animation: cloudFloat 20s infinite linear;
+        }
+        
+        .cloud:before, .cloud:after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+        }
+        
+        .cloud:before {
+            width: 80px;
+            height: 80px;
+            top: -30px;
+            left: 20px;
+        }
+        
+        .cloud:after {
+            width: 70px;
+            height: 70px;
+            top: -25px;
+            right: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Header section with greeting */
+        .header {
+            margin-top: 20px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.2);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .header:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #FFB347, #FFD89B);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #FF8C00;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7e5a7f;
+            margin-bottom: 20px;
+        }
+        
+        .time-display {
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 15px;
+            color: #FF8C00;
+            font-weight: 600;
+            border: 1px solid rgba(255, 140, 0, 0.2);
+        }
+        
+        /* Message card */
+        .message-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.2);
+            text-align: left;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .message-card h2 {
+            color: #FF8C00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .message-card h2 i {
+            font-size: 1.8rem;
+        }
+        
+        .message-text {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #5a3d5c;
+        }
+        
+        .heart {
+            color: #FF6B9D;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        /* Quote section */
+        .quote-container {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.2);
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .quote-container:before {
+            content: "☀️";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #7e5a7f;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .author {
+            text-align: right;
+            color: #FF8C00;
+            font-weight: 600;
+        }
+        
+        /* Photo frame - sun themed */
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(255, 140, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: sunPulse 3s infinite alternate;
+        }
+        
+        .photo-frame:before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, transparent 30%, rgba(255, 255, 255, 0.6) 70%, transparent 100%);
+            animation: rotate 6s linear infinite;
+        }
+        
+        .photo-frame i {
+            font-size: 5rem;
+            color: white;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+        }
+        
+        /* Button */
+        .wish-button {
+            background: linear-gradient(135deg, #FF8C00, #FFD89B);
+            border: none;
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 700;
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .wish-button:hover, .wish-button:active {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 140, 0, 0.4);
+        }
+        
+        .wish-button:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+        
+        .wish-button:hover:after, .wish-button:active:after {
+            left: 100%;
+        }
+        
+        /* Animation for floating elements */
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 107, 157, 0.7);
+            font-size: 1.5rem;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Birds animation */
+        .bird {
+            position: absolute;
+            color: rgba(0, 0, 0, 0.3);
+            font-size: 2rem;
+            z-index: 0;
+            animation: birdFly 20s linear infinite;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            padding: 20px;
+            color: #fff;
+            font-size: 0.9rem;
+            text-align: center;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(5px);
+        }
+        
+        footer i {
+            color: #FFD700;
+            margin: 0 5px;
+        }
+        
+        /* Animations */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes sunGlow {
+            0% { box-shadow: 0 0 60px #FFD700, 0 0 100px rgba(255, 215, 0, 0.5); }
+            100% { box-shadow: 0 0 80px #FFD700, 0 0 120px rgba(255, 215, 0, 0.7); }
+        }
+        
+        @keyframes sunPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        
+        @keyframes cloudFloat {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+        
+        @keyframes birdFly {
+            0% { 
+                transform: translateX(-100px) translateY(0); 
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateX(calc(100vw + 100px)) translateY(-30px); 
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1rem; }
+            .message-text, .quote { font-size: 1rem; }
+            .container { padding: 10px; }
+            .sun { width: 80px; height: 80px; top: 20px; right: 20px; }
+        }
+        
+        /* For iOS safe areas */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sunny background elements -->
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    
+    <!-- Birds flying -->
+    <div class="bird" style="top: 100px; animation-delay: 0s;">🐦</div>
+    <div class="bird" style="top: 180px; animation-delay: 5s; font-size: 1.5rem;">🐤</div>
+    <div class="bird" style="top: 250px; animation-delay: 10s;">🐦</div>
+    
+    <!-- Floating hearts for background decoration -->
+    <div class="floating-heart" style="top: 10%; left: 10%; animation-delay: 0s;">🐦</div>
+    <div class="floating-heart" style="top: 15%; right: 15%; animation-delay: 1s;">🐦</div>
+    <div class="floating-heart" style="bottom: 20%; left: 15%; animation-delay: 2s;">🐦</div>
+    <div class="floating-heart" style="bottom: 15%; right: 10%; animation-delay: 3s;">🐦</div>
+    
+    <div class="container">
+        <!-- Header with greeting -->
+        <div class="header" style="animation: fadeIn 1s ease-out;">
+            <h1>Good Morning Henvii! ☀️</h1>
+            <p class="subtitle">The sun is up and so should your spirits be!</p>
+            <div class="time-display" id="timeDisplay">
+                <!-- Time will be inserted by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Photo frame -->
+        <div class="photo-frame" style="animation: fadeIn 1.2s ease-out;">
+            <i class="fas fa-sun"></i>
+        </div>
+        
+        <!-- Personalized message -->
+        <div class="message-card" style="animation: fadeIn 1.4s ease-out;">
+            <h2><i class="fas fa-coffee"></i> Morning Wishes</h2>
+            <p class="message-text">
+                Rise and shine! The sun is greeting you with its warm rays, reminding you that today is a fresh start full of possibilities. Just like the sun brightens the world, you brighten the lives of those around you.
+                <br><br>
+                May your day be as bright and beautiful as this morning sun. Let its warmth fill you with energy and positivity to conquer whatever comes your way.
+                Remember that you're capable of amazing things today! Whatever challenges come your way, you have the strength to overcome them.
+                <br><br>
+                Sending you a lots of sunny vibes and positive energy! <span class="heart">☀️</span>
+            </p>
+        </div>
+        
+        <!-- Inspirational quote -->
+        <div class="quote-container" style="animation: fadeIn 1.6s ease-out;">
+            <p class="quote">"Every morning is a blank page in the diary of your life. Write a beautiful story today."</p>
+            <p class="author">- Walt Whitman</p>
+        </div>
+        
+        <!-- Interactive button -->
+        <button class="wish-button" id="wishButton" style="animation: fadeIn 1.8s ease-out;">
+            <i class="fas fa-sun"></i> receive Morning Wishes
+        </button>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="animation: fadeIn 2s ease-out;">
+       
+    </footer>
+
+    <script>
+        // Update time display
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            };
+            const timeString = now.toLocaleDateString('en-US', options);
+            document.getElementById('timeDisplay').textContent = timeString;
+        }
+        
+        // Initial call and set interval
+        updateTime();
+        setInterval(updateTime, 60000); // Update every minute
+        
+        // Button interaction
+        document.getElementById('wishButton').addEventListener('click', function() {
+            // Change button text and add animation
+            const button = this;
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-check"></i> Sunshine Sent!';
+            button.style.background = 'linear-gradient(135deg, #4CAF50, #8BC34A)';
+            
+            // Create sunshine animation
+            for(let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const sunbeam = document.createElement('div');
+                    sunbeam.innerHTML = '☀️';
+                    sunbeam.style.position = 'fixed';
+                    sunbeam.style.left = Math.random() * 80 + 10 + '%';
+                    sunbeam.style.bottom = '0';
+                    sunbeam.style.fontSize = Math.random() * 25 + 15 + 'px';
+                    sunbeam.style.opacity = '0.8';
+                    sunbeam.style.zIndex = '1000';
+                    sunbeam.style.transform = 'scale(0)';
+                    document.body.appendChild(sunbeam);
+                    
+                    // Animate sunbeam
+                    const animation = sunbeam.animate([
+                        { bottom: '0', transform: 'scale(0)', opacity: 0.8 },
+                        { bottom: '80%', transform: 'scale(1)', opacity: 1 },
+                        { bottom: '100%', transform: 'scale(0)', opacity: 0 }
+                    ], {
+                        duration: 2000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Remove sunbeam after animation
+                    animation.onfinish = () => sunbeam.remove();
+                }, i * 100);
+            }
+            
+            // Make the big sun pulse
+            const sun = document.querySelector('.sun');
+            sun.style.animation = 'none';
+            setTimeout(() => {
+                sun.style.animation = 'sunGlow 4s infinite alternate';
+            }, 10);
+            
+            // Play a subtle sound for iOS (if allowed)
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioContext) {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 659.25; // E5
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            }
+            
+            // Show a sunny message
+            setTimeout(() => {
+                alert("☀️ Good morning! The sun is shining just for you today! Have an amazing day!");
+            }, 500);
+            
+            // Reset button after 3 seconds
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = 'linear-gradient(135deg, #FF8C00, #FFD89B)';
+            }, 3000);
+        });
+        
+        // Add touch effect for iOS devices
+        document.addEventListener('touchstart', function() {}, {passive: true});
+        
+        // Display a welcome message when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                alert("Good morning! The sun is shining just for you today! ☀️");
+            }, 800);
+            
+            // Add some extra birds after load
+            setTimeout(() => {
+                for(let i = 0; i < 3; i++) {
+                    const bird = document.createElement('div');
+                    bird.className = 'bird';
+                    bird.innerHTML = '🐦';
+                    bird.style.top = Math.random() * 300 + 50 + 'px';
+                    bird.style.animationDelay = i * 2 + 's';
+                    document.body.appendChild(bird);
+                }
+            }, 2000);
+        });
+        
+        // Make clouds move on touch for interactivity
+        document.addEventListener('click', function(e) {
+            // Only trigger if not clicking a button
+            if(e.target.id !== 'wishButton') {
+                const clouds = document.querySelectorAll('.cloud');
+                clouds.forEach(cloud => {
+                    cloud.style.animationPlayState = 'paused';
+                    setTimeout(() => {
+                        cloud.style.animationPlayState = 'running';
+                    }, 500);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
